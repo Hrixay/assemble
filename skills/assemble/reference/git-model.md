@@ -311,8 +311,8 @@ All task work is done by doers; the Chief has no task worktrees.
 | Reviewer | `<nb>`; beside-repo with `--add-dir <MAIN>`; tests in `$TMPDIR` worktrees | never |
 | Doers | their own worktree of the project repo (`claude -w <handle>`), with `--add-dir <nb>` | their own task branches only |
 
-The Chief and the Reviewer start in `acceptEdits` permission mode; doers keep the human's
-normal mode (launch.md).
+Every chat starts in `acceptEdits` permission mode, doers too: a message between chats in
+different modes can be held (launch.md).
 
 ## I. Existing repos: what setup never touches
 
@@ -369,8 +369,11 @@ normal mode (launch.md).
 
 ## K. The merge gate (every repo)
 
-- **No chat runs `gh pr merge`,** in any permission mode. The human's Merge click on GitHub
-  is the consent (on a shared repo, the owners').
+- **No chat runs `gh pr merge`,** in any permission mode, unless the human hands merging to
+  the Chief by a recorded decision (roles/chief.md, Merge gate): then the Chief alone merges,
+  only after a READY verdict and this gate, with `--match-head-commit <reviewed sha>`. By
+  default the human's Merge click on GitHub is the consent (on a shared repo, the owners',
+  always).
 - **Before "safe to click":** the notebook writer runs
   `gh pr view <n> --json headRefOid,mergeable,state` and checks that `headRefOid` equals the
   Reviewed commit of the newest READY verdict. If it doesn't, it asks for a re-review. Its

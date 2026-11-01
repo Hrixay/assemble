@@ -48,9 +48,9 @@ writer logs that as a finding.
 One tab per chat, printed in opening order: **the Chief first, then the Reviewer if there is
 one, then the doers, which open after the setup PR merges.** Every line puts `--` before the
 kickoff: `--add-dir` takes several values, and without `--` it swallows the kickoff as one more
-folder. `--add-dir` always gets a full path. The Chief and the Reviewer start in `acceptEdits`
-permission mode (their edits in `<nb>` would otherwise prompt one by one); doers keep the
-human's normal mode.
+folder. `--add-dir` always gets a full path. Every chat starts in `acceptEdits`
+permission mode (edits in `<nb>` would otherwise prompt one by one), doers too: a message
+between chats in different modes can be held and expire undelivered.
 
 **Small** (the Chief, then the doer):
 
@@ -59,7 +59,7 @@ human's normal mode.
 cd "/path/to/acme-team" && claude -n "Cyrus · Acme Chief" --model opus --permission-mode acceptEdits -- "You're Cyrus, the Chief of Staff on Acme. Your session title must be exactly 'Cyrus · Acme Chief'. The team's notes are at /path/to/acme-team/team/. Read CHATS.md there and do its rule 1 (it lists what to read), then roles/chief.md, then do 'First session' from your role file."
 # Later: claude --resume "Cyrus · Acme Chief"
 # Tab 2: Bram, the Builder (Sonnet; own worktree). Open after setup PR #1 merges.
-cd "/path/to/acme" && claude -w bram -n "Bram · Acme Builder" --model sonnet --add-dir "/path/to/acme-team" -- "You're Bram, the Builder on Acme. Your session title must be exactly 'Bram · Acme Builder'. The team's notes are at /path/to/acme-team/team/. Read CHATS.md there and do its rule 1 (it lists what to read), then roles/builder.md, then do 'First session' from your role file."
+cd "/path/to/acme" && claude -w bram -n "Bram · Acme Builder" --model sonnet --permission-mode acceptEdits --add-dir "/path/to/acme-team" -- "You're Bram, the Builder on Acme. Your session title must be exactly 'Bram · Acme Builder'. The team's notes are at /path/to/acme-team/team/. Read CHATS.md there and do its rule 1 (it lists what to read), then roles/builder.md, then do 'First session' from your role file."
 # Later: claude --resume "Bram · Acme Builder"
 ```
 
@@ -120,7 +120,8 @@ they run in the notes folder `<NB>`):
 1. In the Code tab choose **New session**, and choose the project folder `<MAIN>`, the `acme`
    folder.
 2. Turn the worktree option **on**: the chat then works in its own copy, on its own branch.
-3. Pick the model (Sonnet). Leave the permission mode as you normally use it.
+3. Pick the model (Sonnet), and the permission mode that accepts edits, the same as the other
+   chats.
 4. Paste the kickoff.
 5. When Claude asks to use the notes folder `<NB>`, approve it.
 6. Ask Claude to rename the session to exactly "<title>".
@@ -157,9 +158,9 @@ After the opening steps, say:
   the two (Claude uses ListAgents and SendMessage for this), but a mixed team is the less-tested
   way. Messaging needs Claude Code v2.1.224 or newer (v2.1.234 on native Windows); keep the
   desktop app up to date too.
-- **Use the same permission mode in every chat if you can.** The Chief and the Reviewer start
-  in the mode that accepts edits, so a doer in your usual mode is already
-  close. What matters most: if you ever switch on the mode where Claude never asks permission
+- **Use the same permission mode in every chat.** Every chat starts in the mode that accepts
+  edits; keep it that way. A message between chats in different modes can be held and expire
+  undelivered (seen in real use). What matters most: if you ever switch on the mode where Claude never asks permission
   (`bypassPermissions`), switch it on in every chat or in none. A message into a chat in that
   mode is held unless the sender is in it too. (Mixes of the other modes are untested.) The
   merge gate never depends on prompts, in any mode.

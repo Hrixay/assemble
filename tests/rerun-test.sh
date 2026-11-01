@@ -156,13 +156,13 @@ render() {
 
 # ---------------------------------------------------------------------------------------------
 echo "== C6 and D5: the Reviewer flag flip is exactly the difference between the Small and Standard examples"
-printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.0.0 REPO=acme \
+printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.1.0 REPO=acme \
   DEFAULT_BRANCH=main NOTES_BRANCH=main REMOTE=priya-acme/acme WRITER=Cyrus REVIEWER=Vito ADOPTED_OWNER_ROWS= > "$work/vars-cyrus"
 # rerun.md B1 says where each value is: DATE and VERSION in CHATS.md's second line, STAMP and SETUP_PR in
 # the first LOG entry. Read them from the Small example and compare with the values used below.
 small_team="$root/tests/rendered/acme-small/team"
 std_team="$root/tests/rendered/acme/team"
-same "B1: DATE and VERSION are in CHATS.md's second line" "$(sed -n '2s/^\*Set up \([0-9-]*\) with \/assemble \([0-9.]*\)\..*/\1 \2/p' "$small_team/CHATS.md")" '2026-10-12 1.0.0'
+same "B1: DATE and VERSION are in CHATS.md's second line" "$(sed -n '2s/^\*Set up \([0-9-]*\) with \/assemble \([0-9.]*\)\..*/\1 \2/p' "$small_team/CHATS.md")" '2026-10-12 1.1.0'
 same "B1: STAMP and SETUP_PR are in the first LOG entry" "$(sed -n 's/^Done: team\/ and the CLAUDE.md block on assemble\/setup-\([0-9-]*\) (PR #\([0-9]*\))\./\1 \2/p' "$small_team/LOG.md")" '20261012-1435 1'
 SMALL_FLAGS="IF_NO_REVIEWER IF_IN_REPO IF_NO_DUTIES"
 STANDARD_FLAGS="IF_REVIEWER IF_IN_REPO IF_NO_DUTIES"
@@ -438,7 +438,7 @@ checks_clean() {
   same "$1: E1.7: the files rule 1 reads are on origin/main (missing:${e17:- none})" "$e17" ''
   if bash "$root/scripts/check-output.sh" "$NB" > "$work/co.log" 2>&1; then ok "$1: check-output passes on the notebook folder (owners, marker, placeholders, paths)"; else bad "$1: check-output failed on the notebook folder:"; sed 's/^/      /' "$work/co.log"; fi
 }
-ACME_VARS() { printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.0.0 REPO=acme \
+ACME_VARS() { printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.1.0 REPO=acme \
   DEFAULT_BRANCH=main NOTES_BRANCH=main REMOTE=priya-acme/acme WRITER=Cyrus REVIEWER=Vito ADOPTED_OWNER_ROWS=; }
 
 # ---------------------------------------------------------------------------------------------

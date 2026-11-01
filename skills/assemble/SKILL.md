@@ -13,7 +13,7 @@ argument-hint: "[add <role> | retire <name> | check]"
 license: MIT
 compatibility: Needs git, the GitHub CLI (gh) logged in, and a github.com repo. Chats message each other on Claude Code v2.1.224+ (v2.1.234+ on native Windows).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 allowed-tools: >-
   Read Glob Grep Bash(git --version) Bash(git status *) Bash(git log *) Bash(git show *)
   Bash(git ls-files *) Bash(git shortlog *) Bash(git rev-parse *) Bash(git check-ignore *)
@@ -86,7 +86,8 @@ instead of "Nothing in your project was changed".
    only when the write screen lists it (it sets gh as git's login for github.com on this
    computer, and the write screen says so). Never pass `--output` to `git log`,
    `git show` or `git diff` (it writes a file).
-6. **No chat ever runs `gh pr merge`.** The human merges by clicking Merge on GitHub.
+6. **This chat never runs `gh pr merge`.** The human merges the setup PR by clicking Merge on
+   GitHub (later the human may hand merging to the Chief, by a recorded decision: CHATS.md).
 7. **A timed-out or empty answer is never a yes.** Treat it as "not answered".
 8. **One failure, one plain message, then stop.** Never switch to another mode (no
    "local only" or "no GitHub" fallback), never work around a missing tool, and never

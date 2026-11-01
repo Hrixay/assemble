@@ -32,7 +32,7 @@ The Chief creates two more notebook files later, with no template (roles/chief.m
 | `{{DATE}}` | setup date, YYYY-MM-DD | 2026-10-12 |
 | `{{STAMP}}` | setup branch time, YYYYMMDD-HHMM (`assemble/setup-{{STAMP}}`) | 20261012-1435 |
 | `{{SETUP_PR}}` | setup PR number | 1 |
-| `{{VERSION}}` | skill version | 1.0.0 |
+| `{{VERSION}}` | skill version | 1.1.0 |
 | `{{REPO}}` | the project folder's name; the notes folder is `../{{REPO}}-team` | acme |
 | `{{DEFAULT_BRANCH}}` | the project's default branch | main |
 | `{{NOTES_BRANCH}}` | the branch notes go to, in the notebook folder's own repo: the project's default branch in-repo, `main` beside-repo (the notes repo is new and its default is `main`, whatever the project uses) | main |
@@ -87,8 +87,8 @@ Per role file: `{{NAME}}` (the chat's name), `{{TITLE}}` (`<Name> · <Project> <
 **`{{OPEN_ROWS}}` cells** (relative paths only, always quoted, since a folder name may hold a space; the notebook writer prints full paths in chat). `<kickoff>` stays as written: it points to the Kickoff line under the table. The first cell is the title plus "(open first)", "(open second)" or "(after setup PR #<n> merges)"; a chat added later by a re-run (rerun.md part F) gets "(open any time)":
 - Notebook writer and Reviewer, desktop: New session → choose the `<repo>-team` folder next to your project → worktree option off → model → the mode that accepts edits → paste the kickoff → ask Claude to rename the session to exactly "<title>".
 - Same, terminal: `cd "../<repo>-team" && claude -n "<title>" --model <opus|sonnet> --permission-mode acceptEdits -- "<kickoff>"`. Beside-repo: add `--add-dir "../<repo>"` before `--`.
-- Doers, desktop: New session → choose the `<repo>` folder → worktree option on → model → paste the kickoff → approve the `<repo>-team` folder when asked → ask Claude to rename the session to exactly "<title>".
-- Doers, terminal: `claude -w <handle> -n "<title>" --model <opus|sonnet> --add-dir "../<repo>-team" -- "<kickoff>"`.
+- Doers, desktop: New session → choose the `<repo>` folder → worktree option on → model → the mode that accepts edits → paste the kickoff → approve the `<repo>-team` folder when asked → ask Claude to rename the session to exactly "<title>".
+- Doers, terminal: `claude -w <handle> -n "<title>" --model <opus|sonnet> --permission-mode acceptEdits --add-dir "../<repo>-team" -- "<kickoff>"`.
 
 ## Line flags
 | Flag | Keep the line when |

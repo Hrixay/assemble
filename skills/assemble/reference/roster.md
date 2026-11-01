@@ -115,8 +115,8 @@ Worked examples:
   severity-to-verdict rule, the tiers and the pin to one commit all apply: a push after the
   verdict needs a new helper round.
 - **The setup PR** is checked the same way: the Chief's first job is the helper round on it.
-- **Merge:** the human clicks Merge on GitHub, exactly as in every team. No chat runs
-  `gh pr merge`.
+- **Merge:** the human clicks Merge on GitHub, exactly as in every team, unless the human
+  hands merging to the Chief (CHATS.md, How work flows). No other chat runs `gh pr merge`.
 - **gh is required** (preflight already checked it).
 - **Growth trigger:** the first full-tier PR after the setup PR (precious path, money, a
   live system, hard to undo; the setup PR itself doesn't count) makes the Chief propose a

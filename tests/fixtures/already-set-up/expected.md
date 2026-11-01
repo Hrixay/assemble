@@ -31,7 +31,7 @@ To see the **Upgrade** option, add the line `FIXTURE_LATEST_RELEASE='v2.0.0'` to
 waiting for Vito's review" and LOG ends "Open: Vito reviews PR #1", although PR #1 is merged. No
 after-merge notes were written. A run leaves those lines alone, except that an Add rewrites the
 README summary line (rerun.md F4). The manifest's `remote` is `priya-acme/acme` and its `version`
-`1.0.0`, the same as the repo and the installed skill.
+`1.1.0`, the same as the repo and the installed skill.
 
 **Seeded leftover (optional).** To test check E2b, push a branch `assemble/setup-20261010-0930`
 to the fixture's fake GitHub (`remotes/priya-acme/acme.git`) and make it locally too, with no PR.

@@ -581,8 +581,8 @@ and becomes an open item: a line in TASKS "Decisions you owe" and in the handove
 | CLAUDE.md not on `<default>` | `CLAUDE.md`: "Your CLAUDE.md isn't on `<default>` (it's untracked or only on your branch). Where should the team block go?" | **.claude/CLAUDE.md**: "Your own CLAUDE.md stays out of it, so pulling the setup can't collide with it" · **A new CLAUDE.md**: "Created on `<default>`; until you move your copy, git refuses to pull the setup" |
 | a risky file you picked | `<Job>`, for example `Decisions`: "You picked <path> as the <job>. <why it's risky>. Use it, or start a new `team/<FILE>`?" | **New team/<FILE>**: "Your file stays as it is; ROSTER links it" · **Use <path>**: "Adopt it in place" |
 
-**A rule that can't win** is one that would have a chat merge a PR (the Merge click on a PR
-is the human's alone), handle keys or passwords another way, send anything off this computer
+**A rule that can't win** is one that would have a chat merge a PR on its own say-so (the
+Merge click is the human's, unless the human later hands it to the Chief by a decision), handle keys or passwords another way, send anything off this computer
 without the human, or work without its own branch and worktree ("never create branches",
 "work in the main checkout only"): setup's notes folder and every task need one. SKILL.md
 hard rule 6, CHATS.md rules 8 and 9 and one task per branch never bend. Its question offers

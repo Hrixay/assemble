@@ -2,6 +2,39 @@
 
 Notable changes to /assemble. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 (2026-11-02)
+
+Lessons from the first real teams. Every change below is something a real team did differently
+from 1.0's defaults in its first weeks.
+
+### The skill
+
+- **Your Chief can merge.** In its first session the Chief asks who merges: you keep clicking
+  Merge, or you hand it to the Chief, who merges only after a READY verdict and the merge gate
+  (`--match-head-commit <reviewed sha>`) and tells you after. Never on a repo whose owners merge.
+- **A lighter process by default.** One strong self-check, then one review at the right tier;
+  small things ride along with the next real PR; related small tasks share one PR; fewer
+  messages. Quick reviews spot-check the claims a decision rests on instead of every row, and
+  are upgraded to full only for what you will decide on.
+- **One permission mode for every chat.** Doers now start in the accept-edits mode too: a
+  message between chats in different modes can be held and expire undelivered.
+- **Doers can open sooner.** Ask the Chief and the doers open before the setup PR merges; they
+  wait with no task until it does.
+- **A chat counts as open only when it says so.** The Chief reports "started, not yet confirmed"
+  until a chat's first line arrives, since a start can fail silently.
+- **When the sandbox blocks `gh`,** the Chief asks you once for a standing yes for this project's
+  `gh` and `git fetch`/`git push`, records it as a decision and adds a "Traps" line.
+- **Lessons only for mistakes likely to happen again** (a listed slip always counts); one-off
+  review notes stay on their PR.
+- **Four new slips to watch for**, from real lessons: part of an okayed scope dropped, an
+  approval recorded as covering more than you were shown, a summary that says more than its
+  findings, and a chat reported open before it was.
+
+### Upgrading a team set up with 1.0
+
+Your team keeps its own rules. To pick up any of these, tell your Chief which ones you want; it
+updates `team/CHATS.md` and the role files by a pull request, like any rule change.
+
 ## 1.0.0 (2026-10-15)
 
 First release.

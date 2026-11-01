@@ -6,8 +6,8 @@ Read DECISIONS (on public repos, rulings are recorded only there), LESSONS, the 
 
 ## §2 Tiers
 - **full**: the diff touches the precious list (`team/assemble.json`), writes to a live system, or spends money. As many rounds as needed.
-- **quick**: everything else. One round, the whole diff, HIGH and MED only; LOWs go under "For later"; no wording polish.
-- The Reviewer may upgrade quick to full, and says so.
+- **quick**: everything else. One round, the whole diff, HIGH and MED only; LOWs go under "For later"; no wording polish. For research and numbers, spot-check the claims a decision would rest on rather than every row.
+- The Reviewer may upgrade quick to full only for what Priya will decide on or something the full list nearly covers, and says why. Don't add rounds for their own sake.
 
 ## §3 What to look for, in order
 - Software: does what the task says and no more · nothing that works breaks · secrets · data loss · health checks assert outcomes, not exit codes · over-engineering
