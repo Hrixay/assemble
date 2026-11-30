@@ -13,7 +13,7 @@ argument-hint: "[add <role> | retire <name> | check]"
 license: MIT
 compatibility: Needs git, the GitHub CLI (gh) logged in, and a github.com repo. Chats message each other on Claude Code v2.1.224+ (v2.1.234+ on native Windows).
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 allowed-tools: >-
   Read Glob Grep Bash(git --version) Bash(git status *) Bash(git log *) Bash(git show *)
   Bash(git ls-files *) Bash(git shortlog *) Bash(git rev-parse *) Bash(git check-ignore *)
@@ -23,7 +23,8 @@ allowed-tools: >-
   Bash(gh repo view *) Bash(gh pr list *) Bash(claude --version)
   Bash(printenv CLAUDE_CODE_ENTRYPOINT) Bash(printenv CLAUDE_CODE_REMOTE)
   Bash(printenv TMPDIR) Bash(date +%Y%m%d-%H%M) Bash(date +%Y-%m-%d)
-  Bash(find . -type f -size +50M)
+  Bash(find . -type f -size +50M) Bash(mktemp -d *)
+  Bash(curl -fsS -m 10 https://raw.githubusercontent.com/Hrixay/assemble/main/skills/assemble/VERSION)
 ---
 
 # assemble
@@ -37,6 +38,8 @@ independent check reviewed and the human merged with their own click.
 
 The whole run, in order:
 
+0. **Update check:** one quiet look for a newer /assemble; if there is one, offer to update
+   this skill first.
 1. **Preflight:** check the surface, the machine and the repo before asking anything, and
    find out whether a team or an unfinished setup is already here.
 2. **Interview:** ask a few questions (new project) or scan the repo (existing project).
@@ -59,8 +62,10 @@ instead of "Nothing in your project was changed".
 1. **Read-only until the write screen.** Until the user picks **Write and open the PR** on
    the write screen (Step 4), change nothing: no file is created or edited, and no commit,
    branch, worktree, git config setting, GitHub repo, pull request or comment is made. The
-   only exceptions are the three below (named in reference/preflight.md) and the ones Step 6
-   names (a re-run's approval screen, and **Continue it**):
+   only exceptions are the update in Step 0 (only after the user picks **Update now**, and
+   only in this skill's own folder and a temporary folder, never the project), the three
+   below (named in reference/preflight.md) and the ones Step 6 names (a re-run's approval
+   screen, and **Continue it**):
    - `git fetch`, which only updates this computer's copy of GitHub's branch list;
    - `gh auth login`, only after the user says yes to it;
    - cleaning up an unfinished setup (closing its pull request, removing its worktree,
@@ -106,6 +111,57 @@ instead of "Nothing in your project was changed".
 - Free-text answers are plain chat, never squeezed into options.
 - Speak plainly. When a step gives a message in quotes, say it as written, with every
   `<placeholder>` filled in.
+
+## Step 0: Update check
+
+Do this once, before preflight. It asks nothing unless there is a real update, and **it never
+stops the run**: if anything in it fails, say at most one line and go on to Step 1 (hard rule
+8's "then stop" doesn't apply here).
+
+1. Read `VERSION` in this skill's folder (the folder this SKILL.md was loaded from): the
+   installed version.
+2. Run exactly this, once, with no retry (it is pre-approved):
+   `curl -fsS -m 10 https://raw.githubusercontent.com/Hrixay/assemble/main/skills/assemble/VERSION`.
+   Its output should be one version, like `1.2.0`: the latest.
+3. If the fetch fails, times out or is declined, if its output isn't one x.y.z version, or if
+   the latest isn't higher than the installed version (compare each number as a number, so
+   1.10.0 is higher than 1.9.0): **say nothing about this step** and go to Step 1.
+4. If this skill's folder isn't `~/.claude/skills/assemble` (a copy kept inside a project, for
+   example), say only "A newer /assemble (v<latest>) is out. This copy is in <folder>, so
+   update it the way you installed it." and go to Step 1.
+5. Otherwise ask once (`Update`): "A newer /assemble is out: you have v<installed>, the latest
+   is v<latest> (what changed: https://github.com/Hrixay/assemble/releases). Update now?"
+   **Update now**: "Swaps in v<latest> for this skill; your project isn't touched. Then you
+   type /assemble again" · **Not now**: "Carry on with v<installed>". Not now, or a timed-out
+   or empty answer: go to Step 1, and don't offer the update again in this run.
+
+**Update now.** Say: "I'll download v<latest> into a temporary folder, check it, then swap it
+in for the installed copy. Each command may ask your permission." Then run these one Bash
+call at a time, never chained, where `<folder>` is this skill's folder. Stop at the first one
+that fails (the failure rule below); never run a later step after a failed one:
+
+1. `printenv TMPDIR`: its output is `<base>`; if it prints nothing, `<base>` is `/tmp`.
+2. `mktemp -d <base>/assemble-update.XXXXXX`: its output is `<tmp>` (a plain `mktemp -d`
+   ignores `TMPDIR` on a Mac, and the sandbox blocks the folder it uses instead).
+3. `git -c advice.detachedHead=false clone --quiet --depth 1 --branch v<latest> https://github.com/Hrixay/assemble.git <tmp>/new`
+4. Read `<tmp>/new/skills/assemble/VERSION` and `<tmp>/new/skills/assemble/SKILL.md`: the
+   version must be `<latest>` and SKILL.md must exist. If not, the download is wrong: a failure.
+5. `mv <folder> <tmp>/old`
+6. `cp -R <tmp>/new/skills/assemble <folder>`
+7. Read `<folder>/VERSION`: it must be `<latest>`.
+8. `rm -rf <tmp>` (if this one fails or is declined, it doesn't matter).
+
+Then say "Updated /assemble to v<latest>. Type `/assemble` again to start on the new version."
+(with the words the user typed after `/assemble`, if any) and **end the run**. Nothing else
+has run yet, and carrying on would mix two versions.
+
+**If a command fails or is declined** (steps 1 to 7): when step 5 has already run, first put
+the old copy back: if `<folder>` exists now (a half-finished copy), `rm -rf <folder>`; then
+`mv <tmp>/old <folder>`. If the error shows the sandbox blocked the command, ask once
+(`Sandbox`): **Try outside the sandbox**: "Runs the remaining steps outside the sandbox; each
+still asks your permission" · **Skip for now**: "Carry on with v<installed>; the README's
+Updating section has the manual steps". On Skip, any other failure, or no answer: say
+"Couldn't update, so carrying on with v<installed>." and go to Step 1.
 
 ## Step 1: Preflight
 

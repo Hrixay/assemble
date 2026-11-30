@@ -2,6 +2,23 @@
 
 Notable changes to /assemble. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 (2026-11-30)
+
+### The skill
+
+- **It keeps itself up to date.** Every run starts with a new Step 0: one pre-approved fetch of
+  the latest `VERSION` from this repo. Nothing is said when it is current, or when the fetch
+  fails, so the check never slows or stops a run. When a newer version is out, it asks once;
+  on **Update now** it downloads that release into a temporary folder, checks it, swaps it in for
+  `~/.claude/skills/assemble` (keeping the old copy until the new one is in place), and asks you
+  to type `/assemble` again, so a run never mixes two versions. A copy kept anywhere else only
+  gets a one-line notice. If the sandbox blocks the swap, it asks before trying outside it.
+- The re-run menu no longer offers an upgrade you just turned down in the same run.
+
+### Upgrading from 1.0 or 1.1
+
+Update by hand once (README, "Updating"). From then on, `/assemble` offers each update itself.
+
 ## 1.1.0 (2026-11-02)
 
 Lessons from the first real teams. Every change below is something a real team did differently

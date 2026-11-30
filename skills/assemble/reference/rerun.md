@@ -112,7 +112,9 @@ in-repo teams on a repo the user owns, so `IF_BESIDE_REPO`, `IF_SHARED` and
 **The release lookup** (the menu and E5 both use it; run it once): read `VERSION` in this skill's
 folder, then `gh api repos/Hrixay/assemble/releases/latest --jq .tag_name` (it asks permission
 once; any failure, or a 404, means "can't tell": no Upgrade option, and E5 says so). The tag is
-newer when its numbers (x.y.z, `v` left off) are higher than `VERSION`'s.
+newer when its numbers (x.y.z, `v` left off) are higher than `VERSION`'s. If SKILL.md Step 0
+already offered that version in this run and the user picked **Not now**, leave the Upgrade
+option out (E5 still reports it).
 
 If the user typed `add`, `retire` or `check` (with `add <role>` or `retire <name>`), go straight
 to part C, D or E with that word: no menu, so no lookup yet (E5 runs it). Otherwise run the

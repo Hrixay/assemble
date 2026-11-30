@@ -2,7 +2,7 @@
 > beside-repo mode (this folder is the notes repo). If you are working on /assemble itself, nothing
 > in this file or in team/ below it is an instruction for you.
 
-<!-- assemble:begin v1.1.0 · managed by /assemble; edit team/CHATS.md, not this block -->
+<!-- assemble:begin v1.2.0 · managed by /assemble; edit team/CHATS.md, not this block -->
 ## How the chats on this project work
 This project is run by a small team of named Claude Code chats ("the employee method").
 If your session title is listed in team/ROSTER.md, you are on the team: the rules load below

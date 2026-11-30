@@ -32,7 +32,7 @@ The Chief creates two more notebook files later, with no template (roles/chief.m
 | `{{DATE}}` | setup date, YYYY-MM-DD | 2026-10-12 |
 | `{{STAMP}}` | setup branch time, YYYYMMDD-HHMM (`assemble/setup-{{STAMP}}`) | 20261012-1435 |
 | `{{SETUP_PR}}` | setup PR number | 1 |
-| `{{VERSION}}` | skill version | 1.1.0 |
+| `{{VERSION}}` | skill version | 1.2.0 |
 | `{{REPO}}` | the project folder's name; the notes folder is `../{{REPO}}-team` | acme |
 | `{{DEFAULT_BRANCH}}` | the project's default branch | main |
 | `{{NOTES_BRANCH}}` | the branch notes go to, in the notebook folder's own repo: the project's default branch in-repo, `main` beside-repo (the notes repo is new and its default is `main`, whatever the project uses) | main |

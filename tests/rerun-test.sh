@@ -30,7 +30,10 @@
 #     notes, check);
 #   - D, retire a chat: the handover, the RETIRED banner PR, the notes;
 #   - the shims refuse nothing the skill text says to do (no REFUSED line), and refuse a rule-breaking
-#     write before the approval.
+#     write before the approval;
+#   - SKILL.md Step 0, the update check: its fetch is pre-approved word for word and reads this
+#     repo's VERSION; it downloads from the same repo at the release's tag; nothing that writes is
+#     pre-approved.
 #
 # Usage: tests/rerun-test.sh [--keep]      (--keep leaves the scratch folder in place)
 # Exit:  0 = every check passed, 1 = at least one failed.
@@ -156,13 +159,13 @@ render() {
 
 # ---------------------------------------------------------------------------------------------
 echo "== C6 and D5: the Reviewer flag flip is exactly the difference between the Small and Standard examples"
-printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.1.0 REPO=acme \
+printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.2.0 REPO=acme \
   DEFAULT_BRANCH=main NOTES_BRANCH=main REMOTE=priya-acme/acme WRITER=Cyrus REVIEWER=Vito ADOPTED_OWNER_ROWS= > "$work/vars-cyrus"
 # rerun.md B1 says where each value is: DATE and VERSION in CHATS.md's second line, STAMP and SETUP_PR in
 # the first LOG entry. Read them from the Small example and compare with the values used below.
 small_team="$root/tests/rendered/acme-small/team"
 std_team="$root/tests/rendered/acme/team"
-same "B1: DATE and VERSION are in CHATS.md's second line" "$(sed -n '2s/^\*Set up \([0-9-]*\) with \/assemble \([0-9.]*\)\..*/\1 \2/p' "$small_team/CHATS.md")" '2026-10-12 1.1.0'
+same "B1: DATE and VERSION are in CHATS.md's second line" "$(sed -n '2s/^\*Set up \([0-9-]*\) with \/assemble \([0-9.]*\)\..*/\1 \2/p' "$small_team/CHATS.md")" '2026-10-12 1.2.0'
 same "B1: STAMP and SETUP_PR are in the first LOG entry" "$(sed -n 's/^Done: team\/ and the CLAUDE.md block on assemble\/setup-\([0-9-]*\) (PR #\([0-9]*\))\./\1 \2/p' "$small_team/LOG.md")" '20261012-1435 1'
 SMALL_FLAGS="IF_NO_REVIEWER IF_IN_REPO IF_NO_DUTIES"
 STANDARD_FLAGS="IF_REVIEWER IF_IN_REPO IF_NO_DUTIES"
@@ -438,7 +441,7 @@ checks_clean() {
   same "$1: E1.7: the files rule 1 reads are on origin/main (missing:${e17:- none})" "$e17" ''
   if bash "$root/scripts/check-output.sh" "$NB" > "$work/co.log" 2>&1; then ok "$1: check-output passes on the notebook folder (owners, marker, placeholders, paths)"; else bad "$1: check-output failed on the notebook folder:"; sed 's/^/      /' "$work/co.log"; fi
 }
-ACME_VARS() { printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.1.0 REPO=acme \
+ACME_VARS() { printf '%s\n' PROJECT=Acme HUMAN=Priya DATE=2026-10-12 STAMP=20261012-1435 SETUP_PR=1 VERSION=1.2.0 REPO=acme \
   DEFAULT_BRANCH=main NOTES_BRANCH=main REMOTE=priya-acme/acme WRITER=Cyrus REVIEWER=Vito ADOPTED_OWNER_ROWS=; }
 
 # ---------------------------------------------------------------------------------------------
@@ -1012,6 +1015,37 @@ if build already-set-up "$fxdir"; then
   must_rc 1 "$fxdir" "$NB" gh pr close 2 --delete-branch
   same "every refusal is logged as REFUSED (2 before the approval, 7 after)" "$(grep -c '^REFUSED ' "$fxdir/calls.log" || true)" 9
 fi
+
+# ---------------------------------------------------------------------------------------------
+echo
+echo "== Step 0: the update check's fetch is pre-approved word for word, and nothing that writes is"
+# SKILL.md Step 0 runs before preflight, on every run. If its fetch drifts from the allowed-tools
+# entry, every run asks a permission question; if a write were pre-approved, the update would
+# replace the skill without the permission prompts the step promises.
+skill="$root/skills/assemble/SKILL.md"
+allowed=$(awk 'NR == 1 { next } /^---$/ { exit } { print }' "$skill" | tr '\n' ' ' | tr -s ' ')
+step0=$(awk '/^## Step 0: Update check$/ { on = 1; next } /^## / { on = 0 } on' "$skill")
+fetch=$(printf '%s\n' "$step0" | sed -n 's/^ *`\(curl [^`]*\)`\.*$/\1/p')
+same "Step 0 names exactly one fetch command" "$(printf '%s\n' "$fetch" | grep -c .)" 1
+case "$allowed" in
+  *"Bash($fetch)"*) ok "allowed-tools pre-approves the fetch exactly as Step 0 writes it" ;;
+  *) bad "allowed-tools has no Bash($fetch)" ;;
+esac
+url=${fetch##* }
+same "the fetch reads skills/assemble/VERSION on this repo's main branch" \
+  "${url#https://raw.githubusercontent.com/Hrixay/assemble/main/}" skills/assemble/VERSION
+has "Step 0 downloads from the same repo, at the release's tag" "$step0" \
+  'git -c advice\.detachedHead=false clone --quiet --depth 1 --branch v<latest> https://github\.com/Hrixay/assemble\.git '
+case "$allowed" in
+  *"Bash(mktemp -d *)"*) ok "allowed-tools pre-approves mktemp -d (it only makes an empty temporary folder)" ;;
+  *) bad "allowed-tools has no Bash(mktemp -d *)" ;;
+esac
+# A plain mktemp -d ignores TMPDIR on macOS and the sandbox blocks the folder it picks instead.
+has "Step 0 makes its temporary folder under TMPDIR, never with a plain mktemp -d" "$step0" \
+  '`mktemp -d <base>/assemble-update\.XXXXXX`'
+lacks "no Step 0 command is a plain mktemp -d" "$step0" '^[0-9]+\. `mktemp -d`'
+lacks "nothing that writes (git clone, mv, cp, rm) is pre-approved, so each asks" "$allowed" \
+  'Bash\((git (-c [^ ]+ )?clone|mv|cp|rm)[ )]'
 
 echo
 if [ "$fails" -eq 0 ]; then

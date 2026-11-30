@@ -132,7 +132,8 @@ verbatim, and the next chat that opens reads all of it first.
 
 ## What happens when you type `/assemble`
 
-1. **It checks your setup** (git, GitHub login) before asking anything.
+1. **It checks your setup** (git, GitHub login) before asking anything. If a newer version of
+   /assemble is out, it offers to update itself first.
 2. **It asks: new project or existing?**
 3. **It gets to know the project.** For a new one, a few short questions about what you're
    making. For an existing one, a read-only look around the repo.
@@ -186,9 +187,14 @@ filled in.
 | The PR is the record, a message is only the doorbell | anything agreed is written down |
 | Lessons are written down the same day | the same mistake isn't made twice |
 
-## What's new in 1.1
+## What's new in 1.2
 
-Lessons from the first real teams, each one something a team changed by hand in its first weeks:
+- **It keeps itself up to date.** Every run starts with one quick look for a newer version. If
+  there is one, it asks first, swaps it in, and you type `/assemble` again. No answer, no
+  network, or "Not now", and it carries on as before.
+
+**In 1.1:** lessons from the first real teams, each one something a team changed by hand in its
+first weeks:
 
 - **Your Chief can merge** after review, if you say so.
 - **A lighter process** by default: fewer PRs, fewer review rounds, fewer messages.
@@ -239,10 +245,11 @@ of Claude Code isn't supported yet.
 </details>
 
 <details>
-<summary><b>I set up a team with 1.0. How do I get 1.1?</b></summary>
+<summary><b>I set up a team with an older version. How do I get the new one?</b></summary>
 
-Update the skill (below). Your team keeps its own rules; tell your Chief which 1.1 changes you
-want, and it updates them by a pull request like any rule change.
+From 1.2 on, `/assemble` offers the update itself when you run it. On 1.0 or 1.1, update by
+hand once (below). Your team keeps its own rules; tell your Chief which changes you want, and
+it updates them by a pull request like any rule change.
 </details>
 
 ## Requirements
@@ -257,7 +264,8 @@ want, and it updates them by a pull request like any rule change.
   retiring employees on a team whose notebook lives in a separate repo. It says so and stops.
 - **The desktop app route** is newer and less tested than the terminal. Issues and pull
   requests are welcome.
-- **Updating:** `/assemble check` tells you when there's a new version. By hand in the
+- **Updating:** from 1.2 on, every `/assemble` run checks for a new version and offers to
+  update itself (it asks first, and changes only the skill's own folder). By hand in the
   terminal: `git -C ~/.assemble-src pull --ff-only`, then `rm -rf ~/.claude/skills/assemble`,
   then the second install line again.
 - **Uninstalling:** delete `~/.claude/skills/assemble`. Your projects keep their `team/` folder.

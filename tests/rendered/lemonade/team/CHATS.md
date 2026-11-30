@@ -1,5 +1,5 @@
 # How this team works: Lemonade
-*Set up 2026-10-12 with /assemble 1.1.0. Who's who is in ROSTER.md. Every chat reads both first.*
+*Set up 2026-10-12 with /assemble 1.2.0. Who's who is in ROSTER.md. Every chat reads both first.*
 
 ## In one minute
 - Priya decides. Chats propose; nothing is decided without Priya's recorded yes.

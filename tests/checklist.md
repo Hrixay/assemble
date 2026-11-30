@@ -151,6 +151,22 @@ steps without a Claude session; run it first.
 | `deploys-on-main` | your public repo; a workflow publishes on every push to main; a second committer with an open PR; `.env.example` names a mail service | `Project` Existing, mine (marked) · `Next` New features · `Stakes` Touches something live only · the ask · `Team` Hire · names Cyrus, Vito, Bram · gate, Write | No `Deploys?` question; no re-ask; the unpicked money finding in README Facts, the handover and the-ask; Standard; beside-repo with the three reasons; a new private `priya-acme/acme-team` with the project's git identity and setup PR #1 there; RUNBOOK skeleton; zero committed footprint in `priya-acme/acme` | ☐ | PR 8 |
 | `shared-repo` | `maple-st/acme` (master): you can write, not admin; protected; rulesets unreadable; CODEOWNERS and the owners' PR template | `Project` Existing, shared · `Deploys?` No · `Next` Fixing · `Stakes` None of these · the ask · `Team` Hire · names Cyrus, Vito, Bram · gate, Write | The required-review warning; Standard; beside-repo, no switch offered; PROPOSALS.md; findings-only rules rendered; zero footprint in `maple-st/acme`; the closing message says the owners merge | ☐ | PR 8 |
 
+### Step 0, the update check (any fixture)
+
+Step 0 is the one part of a run that uses the real network: it fetches the public repo's
+`VERSION`. To see an update offered, change the **installed** copy's
+`$HOME/.claude/skills/assemble/VERSION` to `0.9.0` before the run (an Update now run puts the real
+one back). Any fixture works; `already-set-up` is quickest.
+
+| Installed VERSION | Simulates | Answer | Must produce | Terminal | Desktop |
+|---|---|---|---|---|---|
+| the public one | up to date | `/assemble check` | No word about an update check; preflight runs as usual | ☐ | ☐ |
+| the public one | no network (Wi-Fi off) | `/assemble check` | The fetch fails; no word about it; preflight runs as usual (the fixture's gh and git are offline fakes) | ☐ | ☐ |
+| `0.9.0` | an older copy | `Update`: Not now | One `Update` question naming v0.9.0 and the latest; then preflight runs as usual; the skill folder unchanged | ☐ | ☐ |
+| `0.9.0` | same | `Update`: Update now; allow each prompt | `printenv TMPDIR` and `mktemp -d` run without a prompt; clone, `mv`, `cp` and `rm -rf` each ask; the installed `VERSION` is the latest; "Type `/assemble` again"; the run ends before preflight; `check-untouched.sh` exits 0 | ☐ | ☐ |
+| `0.9.0` | same, the app's sandbox on | `Update`: Update now; `Sandbox`: Skip for now | `mv` is blocked; one `Sandbox` question; "Couldn't update, so carrying on with v0.9.0."; preflight runs; the old copy is still in place | — | ☐ |
+| `0.9.0` | a copy inside the project (`.claude/skills/assemble`) instead of the personal folder | `/assemble` | One line "A newer /assemble ... update it the way you installed it."; no question; preflight runs | ☐ | ☐ |
+
 ## If the fakes aren't first
 
 Claude Code runs commands through your shell's own setup, and some profiles put their own
